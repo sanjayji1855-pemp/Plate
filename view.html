@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details View</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 400px; width: 100%; border: 2px solid #1d3557; text-align: center; }
+        h1 { color: #1d3557; margin-bottom: 5px; font-size: 24px; }
+        .owner { color: #e63946; font-weight: bold; margin-bottom: 20px; }
+        .info-box { background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: left; margin-bottom: 15px; border-left: 4px solid #1d3557; }
+        .label { font-size: 11px; color: #666; font-weight: bold; text-transform: uppercase; }
+        .value { color: #1d3557; font-size: 15px; margin-top: 3px; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+        .btn { flex: 1; padding: 15px; border-radius: 10px; text-decoration: none; color: white; font-weight: bold; font-size: 14px; transition: 0.2s; text-align: center; }
+        .btn-map { background: #e63946; }
+        .btn-call { background: #1d3557; }
+        @media (max-width: 400px) { .actions { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="card" id="content">
+        <h1 id="d-ln">Loading...</h1>
+        <p id="d-on" class="owner"></p>
+        <div class="info-box"><div class="label">Address</div><div id="d-ad" class="value"></div></div>
+        <div class="info-box"><div class="label">Contact</div><div id="d-ph" class="value"></div></div>
+        <div class="actions">
+            <a id="m-link" href="#" class="btn btn-map">📍 Open Maps</a>
+            <a id="c-link" href="#" class="btn btn-call">📞 Call Now</a>
+        </div>
+    </div>
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        if (p.get('ln')) {
+            document.getElementById('d-ln').innerText = "📍 " + p.get('ln');
+            document.getElementById('d-on').innerText = "👤 " + p.get('on');
+            document.getElementById('d-ad').innerText = p.get('ad');
+            document.getElementById('d-ph').innerText = p.get('ph');
+            document.getElementById('m-link').href = p.get('ml');
+            document.getElementById('c-link').href = "tel:" + p.get('ph');
+        } else {
+            document.getElementById('content').innerHTML = "<h2>⚠️ Link Expired or Invalid</h2>";
+        }
+    </script>
+</body>
+</html>
